@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>今日微型星球</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel input-panel" aria-label="生成今日微型星球">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Micro Planet MVP</p>
+            <h1>把今天变成一颗小星球</h1>
+          </div>
+        </div>
+
+        <form id="worldForm" class="world-form">
+          <label>
+            <span>今天发生了什么？</span>
+            <textarea
+              id="events"
+              rows="5"
+              placeholder="比如：早上赶地铁迟到了，下午终于把拖了很久的页面做完，晚上和朋友吃了热汤面。"
+              required
+            ></textarea>
+          </label>
+
+          <div class="grid two">
+            <label>
+              <span>今天的心情</span>
+              <select id="mood">
+                <option value="clear">晴朗</option>
+                <option value="mist">有雾</option>
+                <option value="rain">下雨</option>
+                <option value="ember">有火花</option>
+                <option value="night">安静的夜</option>
+              </select>
+            </label>
+
+            <label>
+              <span>今天的节奏</span>
+              <select id="pace">
+                <option value="steady">平稳</option>
+                <option value="busy">很忙</option>
+                <option value="slow">缓慢</option>
+                <option value="messy">有点乱</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>完成了一件什么事？</span>
+            <input id="win" type="text" placeholder="哪怕很小也可以，比如整理了桌面" />
+          </label>
+
+          <label>
+            <span>有没有一句没说出口的话？</span>
+            <input id="unsaid" type="text" placeholder="留空也可以" />
+          </label>
+
+          <button type="submit">生成我的小星球</button>
+        </form>
+      </section>
+
+      <section class="panel output-panel" aria-label="今日微型星球结果">
+        <div class="world-top">
+          <div>
+            <p class="eyebrow" id="styleName">Today's Planet</p>
+            <h2 id="worldName">等待生成的小星球</h2>
+          </div>
+          <button id="copyButton" class="ghost-button" type="button">复制总结</button>
+        </div>
+
+        <div id="worldCanvas" class="world-canvas mood-clear pace-steady style-forest">
+          <div class="star-field"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="moon moon-one"></div>
+          <div class="moon moon-two"></div>
+          <div class="planet-wrap">
+            <div class="planet">
+              <div class="continent continent-one"></div>
+              <div class="continent continent-two"></div>
+              <div class="continent continent-three"></div>
+              <div class="texture texture-one"></div>
+              <div class="texture texture-two"></div>
+              <div class="place place-1" data-label="灯塔"></div>
+              <div class="place place-2" data-label="桥"></div>
+              <div class="place place-3" data-label="集市"></div>
+              <div class="place place-4" data-label="港口"></div>
+            </div>
+          </div>
+        </div>
+
+        <p id="narration" class="narration">
+          填写左侧内容后，这里会出现一段属于今天的星球旁白。
+        </p>
+
+        <div id="places" class="places">
+          <article>
+            <h3>灯塔</h3>
+            <p>今天最亮的一件事会住在这里。</p>
+          </article>
+          <article>
+            <h3>桥</h3>
+            <p>你跨过去的小麻烦会变成一座桥。</p>
+          </article>
+          <article>
+            <h3>港口</h3>
+            <p>没说出口的话会停靠在这里。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
