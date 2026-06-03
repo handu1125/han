@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app">
+    <main id="app" class="app">
       <section class="panel input-panel" aria-label="生成今日微型星球">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true"></span>
@@ -57,8 +57,8 @@
           </label>
 
           <label>
-            <span>有没有一句没说出口的话？</span>
-            <input id="unsaid" type="text" placeholder="留空也可以" />
+            <span>今天没有做好的事情</span>
+            <input id="missed" type="text" placeholder="比如没有按计划运动，或者有件事没来得及处理" />
           </label>
 
           <button type="submit">生成我的小星球</button>
@@ -71,7 +71,10 @@
             <p class="eyebrow" id="styleName">Today's Planet</p>
             <h2 id="worldName">等待生成的小星球</h2>
           </div>
-          <button id="copyButton" class="ghost-button" type="button">复制总结</button>
+          <div class="result-actions">
+            <button id="backButton" class="ghost-button" type="button">返回上一步</button>
+            <button id="copyButton" class="ghost-button" type="button">复制总结</button>
+          </div>
         </div>
 
         <div id="worldCanvas" class="world-canvas mood-clear pace-steady style-forest">
@@ -80,6 +83,10 @@
           <div class="orbit orbit-two"></div>
           <div class="moon moon-one"></div>
           <div class="moon moon-two"></div>
+          <div id="planetStage" class="planet-stage" aria-label="可旋转的3D微型星球">
+            <canvas id="planet3d"></canvas>
+            <div id="planetLabels" class="planet-labels" aria-hidden="true"></div>
+          </div>
           <div class="planet-wrap">
             <div class="planet">
               <div class="continent continent-one"></div>
@@ -87,10 +94,11 @@
               <div class="continent continent-three"></div>
               <div class="texture texture-one"></div>
               <div class="texture texture-two"></div>
+              <div id="buildingLayer" class="building-layer"></div>
               <div class="place place-1" data-label="灯塔"></div>
               <div class="place place-2" data-label="桥"></div>
               <div class="place place-3" data-label="集市"></div>
-              <div class="place place-4" data-label="港口"></div>
+              <div class="place place-4" data-label="修复站"></div>
             </div>
           </div>
         </div>
@@ -109,13 +117,24 @@
             <p>你跨过去的小麻烦会变成一座桥。</p>
           </article>
           <article>
-            <h3>港口</h3>
-            <p>没说出口的话会停靠在这里。</p>
+            <h3>修复站</h3>
+            <p>今天没做好的事情会被放在这里，等明天慢慢修补。</p>
           </article>
         </div>
       </section>
     </main>
 
-    <script src="./app.js"></script>
+    <div id="journeyOverlay" class="journey-overlay" aria-hidden="true">
+      <div class="journey-stars"></div>
+      <div class="journey-planet"></div>
+      <div class="ship-orbit" aria-hidden="true">
+        <div class="spaceship">
+          <span class="ship-window"></span>
+        </div>
+      </div>
+      <p id="journeyText">正在慢慢靠近你的今日星球</p>
+    </div>
+
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
